@@ -45,4 +45,4 @@ Note: the remote values were written by hand some minutes after the first captur
 | A | 03-12-2026 | First version: bus settings and temperature registers 0-5 |
 | B | 03-12-2026 | ET confirmed (register 5), values are signed 16-bit |
 | C | 03-12-2026 | Registers 0-5 live in Home Assistant via `ha/modbus_varmepumpe.yaml` (package `varmepumpe_modbus.yaml`). Remote disconnected, HA is the only master |
-| D | 03-12-2026 | HA reads the unknown registers (HR 0-4, 81 and IR 11-14, 18) as raw diagnostic sensors, `ha/modbus_varmepumpe.yaml` Rev B |
+| D | 03-12-2026 | Test of reading the unknown registers (HR 0-4, 81 and IR 11-14, 18) through HA Modbus (`ha/modbus_varmepumpe_diag.yaml`). Rolled back: every value was shifted one sensor (late PLC replies, 3.2 s per request) and disturbed the temperature sensors. Production file stays Rev A |

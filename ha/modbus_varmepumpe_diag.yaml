@@ -1,0 +1,183 @@
+########################################################################
+# ASK-VP-007 Rev B (DIAGNOSE, IKKE I DRIFT), 03-12-2026
+# Home Assistant Modbus: Siemens PolyCool RWR470.10 (Copmax/HPW AW-10-15-20)
+#
+# Bus: Modbus RTU, 9600 8N1, slave 1, via Waveshare USB-RS485 adapter.
+# VIGTIGT: Kun EN master paa bussen. Fjern HSHMI-01 remoten, mens HA
+# spoerger PLC'en. Kun LAESEFUNKTION (04). Der skrives ikke noget.
+#
+# Registre (FC04, input, signed int16, 0,01 C):
+#   0 RT  indloeb/retur vand      3 HT  varmtvandsfoeler
+#   1 ST  udloeb/fremloeb vand    4 CT  kondensator/coil (kan vaere under 0)
+#   2 OT  udetemperatur           5 ET  udsugningsgas/fordamper
+#
+# Rev B: + ukendte registre som diagnose (raa uint16, kun laesning):
+#   FC03 (holding) 0,1,2,3,4,81 og FC04 (input) 11,12,13,14,18.
+#   Bruges til at finde status/alarm ved at sammenligne med afrimning,
+#   start/stop mv. Navngives om, naar betydningen er fundet.
+#
+# Indsaettes i configuration.yaml som "modbus:" eller som package.
+########################################################################
+
+modbus:
+  - name: varmepumpe
+    type: serial
+    port: /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_BG041BOY-if00-port0
+    baudrate: 9600
+    bytesize: 8
+    parity: N
+    stopbits: 1
+    method: rtu
+    timeout: 3            # PLC svarer langsomt (ca. 0,6 s)
+    delay: 2
+    message_wait_milliseconds: 200
+    sensors:
+      - name: "Varmepumpe PLC RT"
+        unique_id: varmepumpe_plc_rt
+        slave: 1
+        address: 0
+        input_type: input
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        scan_interval: 30
+      - name: "Varmepumpe PLC ST"
+        unique_id: varmepumpe_plc_st
+        slave: 1
+        address: 1
+        input_type: input
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        scan_interval: 30
+      - name: "Varmepumpe PLC OT"
+        unique_id: varmepumpe_plc_ot
+        slave: 1
+        address: 2
+        input_type: input
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        scan_interval: 30
+      - name: "Varmepumpe PLC HT"
+        unique_id: varmepumpe_plc_ht
+        slave: 1
+        address: 3
+        input_type: input
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        scan_interval: 30
+      - name: "Varmepumpe PLC CT"
+        unique_id: varmepumpe_plc_ct
+        slave: 1
+        address: 4
+        input_type: input
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        scan_interval: 30
+      - name: "Varmepumpe PLC ET"
+        unique_id: varmepumpe_plc_et
+        slave: 1
+        address: 5
+        input_type: input
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        scan_interval: 30
+      - name: "Varmepumpe PLC HR 0"
+        unique_id: varmepumpe_plc_hr_0
+        slave: 1
+        address: 0
+        input_type: holding
+        data_type: uint16
+        scan_interval: 20
+      - name: "Varmepumpe PLC HR 1"
+        unique_id: varmepumpe_plc_hr_1
+        slave: 1
+        address: 1
+        input_type: holding
+        data_type: uint16
+        scan_interval: 20
+      - name: "Varmepumpe PLC HR 2"
+        unique_id: varmepumpe_plc_hr_2
+        slave: 1
+        address: 2
+        input_type: holding
+        data_type: uint16
+        scan_interval: 20
+      - name: "Varmepumpe PLC HR 3"
+        unique_id: varmepumpe_plc_hr_3
+        slave: 1
+        address: 3
+        input_type: holding
+        data_type: uint16
+        scan_interval: 20
+      - name: "Varmepumpe PLC HR 4"
+        unique_id: varmepumpe_plc_hr_4
+        slave: 1
+        address: 4
+        input_type: holding
+        data_type: uint16
+        scan_interval: 20
+      - name: "Varmepumpe PLC HR 81"
+        unique_id: varmepumpe_plc_hr_81
+        slave: 1
+        address: 81
+        input_type: holding
+        data_type: uint16
+        scan_interval: 20
+      - name: "Varmepumpe PLC IR 11"
+        unique_id: varmepumpe_plc_ir_11
+        slave: 1
+        address: 11
+        input_type: input
+        data_type: uint16
+        scan_interval: 20
+      - name: "Varmepumpe PLC IR 12"
+        unique_id: varmepumpe_plc_ir_12
+        slave: 1
+        address: 12
+        input_type: input
+        data_type: uint16
+        scan_interval: 20
+      - name: "Varmepumpe PLC IR 13"
+        unique_id: varmepumpe_plc_ir_13
+        slave: 1
+        address: 13
+        input_type: input
+        data_type: uint16
+        scan_interval: 20
+      - name: "Varmepumpe PLC IR 14"
+        unique_id: varmepumpe_plc_ir_14
+        slave: 1
+        address: 14
+        input_type: input
+        data_type: uint16
+        scan_interval: 20
+      - name: "Varmepumpe PLC IR 18"
+        unique_id: varmepumpe_plc_ir_18
+        slave: 1
+        address: 18
+        input_type: input
+        data_type: uint16
+        scan_interval: 20
