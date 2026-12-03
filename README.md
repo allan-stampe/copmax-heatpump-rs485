@@ -77,6 +77,7 @@ The heat pump is switched on and off from Home Assistant through a volt-free rel
 
 - `scripts/rs485_sniff.py` – passive Modbus RTU sniffer for the USB-RS485 adapter, see [docs/sniffing.md](docs/sniffing.md).
 - `docs/wiring.md`, `docs/ASK-VP-001-rs485-kabelskema-revA.pdf` – cable and plug colours.
+- `docs/ASK-VP-004-query-aflaesning-revA.pdf` – form for noting the HSHMI-01 Query values (RT, ST, OT, HT, CT, ET), used to match Modbus registers.
 - `ha/varmepumpe_smart_styring.yaml` – Home Assistant automation: relay on room temperature and electricity price (draft, entity attributes not yet verified).
 
 Findings will go in `docs/` as they turn up.
