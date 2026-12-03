@@ -1,5 +1,5 @@
 ########################################################################
-# ASK-VP-007 Rev A, 03-12-2026
+# ASK-VP-007 Rev C, 03-12-2026 (Rev C: 1,2 s mellem forespoergsler)
 # Home Assistant Modbus: Siemens PolyCool RWR470.10 (Copmax/HPW AW-10-15-20)
 #
 # Bus: Modbus RTU, 9600 8N1, slave 1, via Waveshare USB-RS485 adapter.
@@ -25,7 +25,7 @@ modbus:
     method: rtu
     timeout: 3            # PLC svarer langsomt (ca. 0,6 s)
     delay: 2
-    message_wait_milliseconds: 200
+    message_wait_milliseconds: 1200   # PLC kraever ca. 1 s mellem forespoergsler
     sensors:
       - name: "Varmepumpe PLC RT"
         unique_id: varmepumpe_plc_rt
