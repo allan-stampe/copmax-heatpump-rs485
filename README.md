@@ -76,7 +76,7 @@ The heat pump is switched on and off from Home Assistant through a volt-free rel
 - `docs/energy-meter.md` – the Tuya MTY2 energy meter: DP mapping, refresh automation, Energy dashboard.
 
 - `scripts/rs485_sniff.py` – passive Modbus RTU sniffer for the USB-RS485 adapter, see [docs/sniffing.md](docs/sniffing.md).
-- `docs/wiring.md`, `docs/rs485-kabelskema.pdf` – cable and plug colours.
+- `docs/wiring.md`, `docs/ASK-VP-001-rs485-kabelskema-revA.pdf` – cable and plug colours.
 - `ha/varmepumpe_smart_styring.yaml` – Home Assistant automation: relay on room temperature and electricity price (draft, entity attributes not yet verified).
 
 Findings will go in `docs/` as they turn up.
