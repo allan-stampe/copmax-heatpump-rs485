@@ -44,6 +44,8 @@ Observed through one compressor stop (cycle with ET falling from 73 to 34 C, mai
 | FC04 6-10, 12, 13, 15-20 | constant | constant | constant | No change during the stop |
 
 The stop lasted 14.5 minutes. Previous stops (from mains power): 16:10, 17:28, 18:47, about 19:40 and 20:46, so 60-80 minutes apart.
+**Explanation from the manual (Systems Overview, heating mode):** the compressor and pump P1 start when RT < ST02 - ST04 and stop when RT > ST02 + ST04. The stops above are therefore thermostat stops, not defrost cycles: the compressor stopped at RT about 46.0 C and restarted at RT about 44.0 C, which fits ST02 = 45 C and ST04 = 1 C (FC03 registers 19 and 20 both hold 4500). Manual defaults: ST02 = 40, ST04 = 1, ST05 = 20, ST06 = 6.
+
 Outdoor temperature (OT) rises during a stop (6 to 12 C), so OT minus CT is not a clean frost indicator. This is one observation, not confirmed.
 
 ## Next
