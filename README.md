@@ -50,7 +50,8 @@ The heat pump is switched on and off from Home Assistant through a volt-free rel
 
 - [x] Energy meter set up in Home Assistant (Tuya Local, refresh every 10 s)
 - [ ] Energy meter mounted in the panel
-- [ ] Passive sniffing with ESP32 + MAX3485 (`esphome/rs485-sniffer.yaml`)
+- [x] Cable and plug prepared, see [docs/wiring.md](docs/wiring.md)
+- [ ] Passive sniffing with the USB-RS485 adapter (`scripts/rs485_sniff.py`) or ESP32 + MAX3485 (`esphome/rs485-sniffer.yaml`)
 - [ ] Identify baud rate, framing and protocol (Modbus RTU expected)
 - [ ] Map register addresses
 - [ ] Read values into Home Assistant with `modbus_controller`
@@ -60,5 +61,9 @@ The heat pump is switched on and off from Home Assistant through a volt-free rel
 
 - `esphome/rs485-sniffer.yaml` – receive-only ESPHome node that logs every frame on the bus as hex.
 - `docs/energy-meter.md` – the Tuya MTY2 energy meter: DP mapping, refresh automation, Energy dashboard.
+
+- `scripts/rs485_sniff.py` – passive Modbus RTU sniffer for the USB-RS485 adapter, see [docs/sniffing.md](docs/sniffing.md).
+- `docs/wiring.md`, `docs/rs485-kabelskema.pdf` – cable and plug colours.
+- `ha/varmepumpe_smart_styring.yaml` – Home Assistant automation: relay on room temperature and electricity price (draft, entity attributes not yet verified).
 
 Findings will go in `docs/` as they turn up.

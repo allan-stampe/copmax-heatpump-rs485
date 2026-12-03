@@ -1,0 +1,93 @@
+########################################################################
+# Smart styring af Varmepumpe Stuehus (switch.varmepumpe_10)
+# Logik:
+#   - Koldeste rum < KOMFORT_LAV        -> tænd altid (komfort før pris)
+#   - KOMFORT_LAV <= koldeste rum < KOMFORT_HØJ
+#       -> tænd kun hvis elprisen er under dagens gennemsnit (billigt)
+#   - Koldeste rum >= KOMFORT_HØJ       -> sluk
+#   - Minimum 15 min mellem hver til/fra (undgår unødig kort-cykling)
+#
+# Rum der indgår (Stuehuset):
+#   Køkken, Entré, Stue 1, 1. sal (Penthouse)
+########################################################################
+
+automation:
+  - alias: "Varmepumpe Stuehus - smart styring (rumtemp + elpris)"
+    id: varmepumpe_stuehus_smart_styring
+    mode: single
+
+    triggers:
+      - trigger: time_pattern
+        minutes: "/5"
+      # Reagér også hurtigt hvis et rum pludselig bliver koldt
+      - trigger: numeric_state
+        entity_id:
+          - sensor.kokken_motion_sensor_temperature
+          - sensor.hue_motion_sensor_2_temperature
+          - sensor.temp_stue_1_temperature
+          - sensor.hue_motion_sensor_3_temperature
+        below: 20.0
+
+    variables:
+      komfort_lav: 20.0    # under denne: tænd altid, uanset pris
+      komfort_hoj: 21.5    # over denne: sluk
+      min_runtime_sek: 900 # 15 minutter mellem hver til/fra
+
+      koldeste_rum: >
+        {{ [
+             states('sensor.kokken_motion_sensor_temperature') | float(99),
+             states('sensor.hue_motion_sensor_2_temperature') | float(99),
+             states('sensor.temp_stue_1_temperature') | float(99),
+             states('sensor.hue_motion_sensor_3_temperature') | float(99)
+           ] | min }}
+
+      aktuel_pris: "{{ state_attr('sensor.energi_data_service', 'current_price') | float(99) }}"
+      gns_pris_resten_af_dagen: "{{ state_attr('sensor.energi_data_service', 'today_remaining_mean') | float(99) }}"
+      billig_time: "{{ aktuel_pris < gns_pris_resten_af_dagen }}"
+
+      tid_siden_skift: "{{ (now() - states.switch.varmepumpe_10.last_changed).total_seconds() }}"
+      min_runtime_ok: "{{ tid_siden_skift > min_runtime_sek }}"
+
+    conditions: []
+
+    actions:
+      - choose:
+          # Koldt hus -> tænd med det samme, uanset pris
+          - conditions:
+              - condition: template
+                value_template: "{{ koldeste_rum < komfort_lav }}"
+              - condition: state
+                entity_id: switch.varmepumpe_10
+                state: "off"
+            sequence:
+              - action: switch.turn_on
+                target:
+                  entity_id: switch.varmepumpe_10
+
+          # Rimelig temperatur, men billig strøm -> tænd
+          - conditions:
+              - condition: template
+                value_template: "{{ koldeste_rum >= komfort_lav and koldeste_rum < komfort_hoj }}"
+              - condition: template
+                value_template: "{{ billig_time }}"
+              - condition: state
+                entity_id: switch.varmepumpe_10
+                state: "off"
+            sequence:
+              - action: switch.turn_on
+                target:
+                  entity_id: switch.varmepumpe_10
+
+          # Varmt nok -> sluk (men kun hvis den har kørt mindst 15 min)
+          - conditions:
+              - condition: template
+                value_template: "{{ koldeste_rum >= komfort_hoj }}"
+              - condition: state
+                entity_id: switch.varmepumpe_10
+                state: "on"
+              - condition: template
+                value_template: "{{ min_runtime_ok }}"
+            sequence:
+              - action: switch.turn_off
+                target:
+                  entity_id: switch.varmepumpe_10
