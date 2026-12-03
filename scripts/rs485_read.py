@@ -20,20 +20,25 @@ def crc16(data: bytes) -> int:
     return crc
 
 
-def read_input(ser, slave, reg, count, wait=1.5):
+def read_input(ser, slave, reg, count, wait=2.0):
+    """Send one read request, then look for a CRC-valid reply anywhere in the stream
+    (the PLC answers slowly and the bus can carry stray bytes)."""
+    ser.read(512)  # drain stale bytes
     req = struct.pack(">BBHH", slave, 4, reg, count)
     req += struct.pack("<H", crc16(req))
-    ser.reset_input_buffer()
     ser.write(req)
     ser.flush()
     need = 5 + 2 * count
     buf = bytearray()
     end = time.monotonic() + wait
-    while time.monotonic() < end and len(buf) < need:
-        buf += ser.read(need - len(buf))
-    if len(buf) < need or crc16(bytes(buf)) != 0 or buf[1] != 4:
-        return None, bytes(buf)
-    return struct.unpack(">" + "h" * count, bytes(buf[3:3 + 2 * count])), bytes(buf)
+    while time.monotonic() < end:
+        buf += ser.read(64)
+        for i in range(len(buf) - need + 1):
+            if buf[i] == slave and buf[i + 1] == 4 and buf[i + 2] == 2 * count:
+                frame = bytes(buf[i:i + need])
+                if crc16(frame) == 0:
+                    return struct.unpack(">" + "h" * count, frame[3:3 + 2 * count]), frame
+    return None, bytes(buf)
 
 
 def main():
