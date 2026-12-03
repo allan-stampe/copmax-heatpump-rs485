@@ -1,5 +1,5 @@
 ########################################################################
-# ASK-VP-007 Rev C, 03-12-2026 (Rev C: 1,2 s mellem forespoergsler)
+# ASK-VP-007 Rev D, 03-12-2026 (Rev C: 1,2 s mellem forespoergsler; Rev D: + status IR 6-20)
 # Home Assistant Modbus: Siemens PolyCool RWR470.10 (Copmax/HPW AW-10-15-20)
 #
 # Bus: Modbus RTU, 9600 8N1, slave 1, via Waveshare USB-RS485 adapter.
@@ -99,3 +99,108 @@ modbus:
         device_class: temperature
         state_class: measurement
         scan_interval: 30
+      - name: "Varmepumpe PLC IR 6"
+        unique_id: varmepumpe_plc_ir_6
+        slave: 1
+        address: 6
+        input_type: input
+        data_type: uint16
+        scan_interval: 40
+      - name: "Varmepumpe PLC IR 7"
+        unique_id: varmepumpe_plc_ir_7
+        slave: 1
+        address: 7
+        input_type: input
+        data_type: uint16
+        scan_interval: 40
+      - name: "Varmepumpe PLC IR 8"
+        unique_id: varmepumpe_plc_ir_8
+        slave: 1
+        address: 8
+        input_type: input
+        data_type: uint16
+        scan_interval: 40
+      - name: "Varmepumpe PLC IR 9"
+        unique_id: varmepumpe_plc_ir_9
+        slave: 1
+        address: 9
+        input_type: input
+        data_type: uint16
+        scan_interval: 40
+      - name: "Varmepumpe PLC IR 10"
+        unique_id: varmepumpe_plc_ir_10
+        slave: 1
+        address: 10
+        input_type: input
+        data_type: uint16
+        scan_interval: 40
+      - name: "Varmepumpe PLC IR 11"
+        unique_id: varmepumpe_plc_ir_11
+        slave: 1
+        address: 11
+        input_type: input
+        data_type: uint16
+        scan_interval: 40
+      - name: "Varmepumpe PLC IR 12"
+        unique_id: varmepumpe_plc_ir_12
+        slave: 1
+        address: 12
+        input_type: input
+        data_type: uint16
+        scan_interval: 40
+      - name: "Varmepumpe PLC IR 13"
+        unique_id: varmepumpe_plc_ir_13
+        slave: 1
+        address: 13
+        input_type: input
+        data_type: uint16
+        scan_interval: 40
+      - name: "Varmepumpe PLC IR 14"
+        unique_id: varmepumpe_plc_ir_14
+        slave: 1
+        address: 14
+        input_type: input
+        data_type: uint16
+        scan_interval: 40
+      - name: "Varmepumpe PLC IR 15"
+        unique_id: varmepumpe_plc_ir_15
+        slave: 1
+        address: 15
+        input_type: input
+        data_type: uint16
+        scan_interval: 40
+      - name: "Varmepumpe PLC IR 16"
+        unique_id: varmepumpe_plc_ir_16
+        slave: 1
+        address: 16
+        input_type: input
+        data_type: uint16
+        scan_interval: 40
+      - name: "Varmepumpe PLC IR 17"
+        unique_id: varmepumpe_plc_ir_17
+        slave: 1
+        address: 17
+        input_type: input
+        data_type: uint16
+        scan_interval: 40
+      - name: "Varmepumpe PLC IR 18"
+        unique_id: varmepumpe_plc_ir_18
+        slave: 1
+        address: 18
+        input_type: input
+        data_type: uint16
+        scan_interval: 40
+      - name: "Varmepumpe PLC IR 19"
+        unique_id: varmepumpe_plc_ir_19
+        slave: 1
+        address: 19
+        input_type: input
+        data_type: uint16
+        scan_interval: 40
+      - name: "Varmepumpe PLC IR 20"
+        unique_id: varmepumpe_plc_ir_20
+        slave: 1
+        address: 20
+        input_type: input
+        data_type: uint16
+        scan_interval: 40
