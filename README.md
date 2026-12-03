@@ -66,7 +66,7 @@ The heat pump is switched on and off from Home Assistant through a volt-free rel
 - [x] Cable and plug prepared, see [docs/wiring.md](docs/wiring.md)
 - [x] Passive sniffing with the USB-RS485 adapter (`scripts/rs485_sniff.py`) or ESP32 + MAX3485 (`esphome/rs485-sniffer.yaml`)
 - [x] Identify baud rate, framing and protocol: Modbus RTU, 9600 8N1, slave 1
-- [ ] Map register addresses (temperatures RT/ST/OT/HT/CT done, ET to re-check; status and parameters open)
+- [ ] Map register addresses (temperatures RT/ST/OT/HT/CT/ET done; status and parameters open)
 - [ ] Read values into Home Assistant (Modbus integration, or ESPHome `modbus_controller`)
 - [ ] Write parameters from Home Assistant
 
