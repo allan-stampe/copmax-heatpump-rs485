@@ -64,9 +64,9 @@ The heat pump is switched on and off from Home Assistant through a volt-free rel
 - [x] Energy meter set up in Home Assistant (Tuya Local, refresh every 10 s)
 - [ ] Energy meter mounted in the panel
 - [x] Cable and plug prepared, see [docs/wiring.md](docs/wiring.md)
-- [ ] Passive sniffing with the USB-RS485 adapter (`scripts/rs485_sniff.py`) or ESP32 + MAX3485 (`esphome/rs485-sniffer.yaml`)
-- [ ] Identify baud rate, framing and protocol (Modbus RTU expected)
-- [ ] Map register addresses
+- [x] Passive sniffing with the USB-RS485 adapter (`scripts/rs485_sniff.py`) or ESP32 + MAX3485 (`esphome/rs485-sniffer.yaml`)
+- [x] Identify baud rate, framing and protocol: Modbus RTU, 9600 8N1, slave 1
+- [ ] Map register addresses (temperatures RT/ST/OT/HT/CT done, ET to re-check; status and parameters open)
 - [ ] Read values into Home Assistant (Modbus integration, or ESPHome `modbus_controller`)
 - [ ] Write parameters from Home Assistant
 
@@ -75,6 +75,7 @@ The heat pump is switched on and off from Home Assistant through a volt-free rel
 - `esphome/rs485-sniffer.yaml` – optional: receive-only ESPHome node that logs every frame on the bus as hex.
 - `docs/energy-meter.md` – the Tuya MTY2 energy meter: DP mapping, refresh automation, Energy dashboard.
 
+- `docs/modbus-registers.md` – bus settings (9600 8N1, slave 1) and the register map found so far.
 - `scripts/rs485_sniff.py` – passive Modbus RTU sniffer for the USB-RS485 adapter, see [docs/sniffing.md](docs/sniffing.md).
 - `docs/wiring.md`, `docs/ASK-VP-001-rs485-kabelskema-revA.pdf` – cable and plug colours.
 - `docs/ASK-VP-004-query-aflaesning-revA.pdf` – form for noting the HSHMI-01 Query values (RT, ST, OT, HT, CT, ET), used to match Modbus registers.
