@@ -33,6 +33,19 @@ Note: the remote values were written by hand some minutes after the first captur
 | 04 | 13 | 2 | 1, 0 | |
 | 04 | 18 | 1 | 0 | |
 
+## Status register findings (03-12-2026, ASK-VP-007 Rev D)
+
+Observed through one compressor stop (cycle with ET falling from 73 to 34 C, mains power falling from about 7.5 to 3-4 kW):
+
+| Register | Before stop | During stop | After restart | Probable meaning |
+| --- | --- | --- | --- | --- |
+| FC04 11 | 1 | 0 (from 20:46:57) | 1 (21:01:32) | Compressor running (flag follows the compressor) |
+| FC04 14 | 1 | 0 (from 20:47:01) | still 0 at 21:04 | Unknown, maybe a restart delay or defrost phase flag |
+| FC04 6-10, 12, 13, 15-20 | constant | constant | constant | No change during the stop |
+
+The stop lasted 14.5 minutes. Previous stops (from mains power): 16:10, 17:28, 18:47, about 19:40 and 20:46, so 60-80 minutes apart.
+Outdoor temperature (OT) rises during a stop (6 to 12 C), so OT minus CT is not a clean frost indicator. This is one observation, not confirmed.
+
 ## Next
 
 - Find the registers for parameters (ST02 and so on) by browsing the parameter menu on the remote while sniffing.
