@@ -77,6 +77,8 @@ The heat pump is switched on and off from Home Assistant through a volt-free rel
 
 - `docs/ASK-VP-006-status-parameter-aflaesning-revA.pdf` – form for status events and parameter values, used to match registers.
 - `docs/modbus-registers.md` – bus settings (9600 8N1, slave 1) and the register map found so far.
+- `scripts/rs485_read.py` – read-only test of the temperature registers (remote must be disconnected).
+- `ha/modbus_varmepumpe.yaml` – Home Assistant Modbus sensors for RT, ST, OT, HT, CT, ET (ASK-VP-007).
 - `scripts/rs485_sniff.py` – passive Modbus RTU sniffer for the USB-RS485 adapter, see [docs/sniffing.md](docs/sniffing.md).
 - `docs/wiring.md`, `docs/ASK-VP-001-rs485-kabelskema-revA.pdf` – cable and plug colours.
 - `docs/ASK-VP-004-query-aflaesning-revA.pdf` – form for noting the HSHMI-01 Query values (RT, ST, OT, HT, CT, ET), used to match Modbus registers.
