@@ -75,6 +75,7 @@ The heat pump is switched on and off from Home Assistant through a volt-free rel
 - `esphome/rs485-sniffer.yaml` – optional: receive-only ESPHome node that logs every frame on the bus as hex.
 - `docs/energy-meter.md` – the Tuya MTY2 energy meter: DP mapping, refresh automation, Energy dashboard.
 
+- `docs/ASK-VP-006-status-parameter-aflaesning-revA.pdf` – form for status events and parameter values, used to match registers.
 - `docs/modbus-registers.md` – bus settings (9600 8N1, slave 1) and the register map found so far.
 - `scripts/rs485_sniff.py` – passive Modbus RTU sniffer for the USB-RS485 adapter, see [docs/sniffing.md](docs/sniffing.md).
 - `docs/wiring.md`, `docs/ASK-VP-001-rs485-kabelskema-revA.pdf` – cable and plug colours.
