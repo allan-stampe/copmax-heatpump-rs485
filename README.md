@@ -67,7 +67,7 @@ The heat pump is switched on and off from Home Assistant through a volt-free rel
 - [x] Passive sniffing with the USB-RS485 adapter (`scripts/rs485_sniff.py`) or ESP32 + MAX3485 (`esphome/rs485-sniffer.yaml`)
 - [x] Identify baud rate, framing and protocol: Modbus RTU, 9600 8N1, slave 1
 - [ ] Map register addresses (temperatures RT/ST/OT/HT/CT/ET done; status and parameters open)
-- [ ] Read values into Home Assistant (Modbus integration, or ESPHome `modbus_controller`)
+- [x] Read temperatures into Home Assistant (Modbus integration, `ha/modbus_varmepumpe.yaml`, sensors `sensor.varmepumpe_plc_*`). The HSHMI-01 remote stays disconnected: only one master on the bus
 - [ ] Write parameters from Home Assistant
 
 ## Files

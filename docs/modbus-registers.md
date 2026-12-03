@@ -44,3 +44,4 @@ Note: the remote values were written by hand some minutes after the first captur
 | --- | --- | --- |
 | A | 03-12-2026 | First version: bus settings and temperature registers 0-5 |
 | B | 03-12-2026 | ET confirmed (register 5), values are signed 16-bit |
+| C | 03-12-2026 | Registers 0-5 live in Home Assistant via `ha/modbus_varmepumpe.yaml` (package `varmepumpe_modbus.yaml`). Remote disconnected, HA is the only master |
