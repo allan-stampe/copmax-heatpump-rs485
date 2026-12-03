@@ -1,6 +1,6 @@
 # copmax-heatpump-rs485
 
-Reading (and later adjusting) the parameters of a **Copmax / HPW AW-10-15-20** air-to-water heat pump over its RS485 bus, using an ESP32 with ESPHome and Home Assistant.
+Reading (and later adjusting) the parameters of a **Copmax / HPW AW-10-15-20** air-to-water heat pump over its RS485 bus, using a USB-RS485 adapter (or optionally an ESP32 with ESPHome) and Home Assistant.
 
 The heat pump is controlled by a **Siemens PolyCool RWR470.10** PLC. Its RS485 port (A+ / B- / GND, plus an RJ45) is officially only used for the optional **HSHMI-01** remote panel, and there is no public Modbus register list. The goal of this project is to work that out.
 
@@ -12,14 +12,25 @@ The heat pump is controlled by a **Siemens PolyCool RWR470.10** PLC. Its RS485 p
 
 ## Hardware
 
+Main route: a **USB-RS485 adapter on the Home Assistant host**. No ESP32 is needed to get started.
+
 | Part | Use |
 | --- | --- |
-| ESP32 DevKit | ESPHome node |
-| MAX3485 TTL-to-RS485 module (3.3 V) | Bus interface for the ESP32 |
-| Waveshare industrial USB-to-RS485 adapter | Sniffing and testing from a PC |
+| Waveshare industrial USB-to-RS485 adapter | Sniffing, then reading and writing from Home Assistant |
+| Network cable (5-6 m) | A+/B- on one twisted pair, GND on a separate lead, see [docs/wiring.md](docs/wiring.md) |
 | Tuya 4P 80A three-phase energy meter (MTY2) | Real power and energy for the heat pump, see [docs/energy-meter.md](docs/energy-meter.md) |
 
-### Wiring (passive sniffing)
+Optional later (plan B, see `hardware/`): ESP32 DevKit + MAX3485 module with ESPHome `modbus_controller`, if the RS485 interface should sit at the heat pump and talk to Home Assistant over WiFi.
+
+### One master at a time
+
+Passive sniffing works alongside the HSHMI-01 remote. Actively reading or writing from Home Assistant makes it a second bus master, so the remote must be disconnected while Home Assistant polls.
+
+### Wiring
+
+Wiring for the USB adapter (A+ / B- / GND in parallel with the HSHMI-01 cable): [docs/wiring.md](docs/wiring.md).
+
+<details><summary>ESP32 + MAX3485 wiring (optional)</summary>
 
 | MAX3485 | ESP32 / bus |
 | --- | --- |
@@ -31,6 +42,8 @@ The heat pump is controlled by a **Siemens PolyCool RWR470.10** PLC. Its RS485 p
 | A / B | PLC A+ / B- |
 
 Keep DE/RE low while sniffing, so the ESP32 can never drive the bus.
+
+</details>
 
 ## Known PLC settings
 
@@ -54,12 +67,12 @@ The heat pump is switched on and off from Home Assistant through a volt-free rel
 - [ ] Passive sniffing with the USB-RS485 adapter (`scripts/rs485_sniff.py`) or ESP32 + MAX3485 (`esphome/rs485-sniffer.yaml`)
 - [ ] Identify baud rate, framing and protocol (Modbus RTU expected)
 - [ ] Map register addresses
-- [ ] Read values into Home Assistant with `modbus_controller`
+- [ ] Read values into Home Assistant (Modbus integration, or ESPHome `modbus_controller`)
 - [ ] Write parameters from Home Assistant
 
 ## Files
 
-- `esphome/rs485-sniffer.yaml` – receive-only ESPHome node that logs every frame on the bus as hex.
+- `esphome/rs485-sniffer.yaml` – optional: receive-only ESPHome node that logs every frame on the bus as hex.
 - `docs/energy-meter.md` – the Tuya MTY2 energy meter: DP mapping, refresh automation, Energy dashboard.
 
 - `scripts/rs485_sniff.py` – passive Modbus RTU sniffer for the USB-RS485 adapter, see [docs/sniffing.md](docs/sniffing.md).
