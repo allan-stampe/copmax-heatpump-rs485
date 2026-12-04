@@ -1,10 +1,14 @@
 ########################################################################
-# ASK-VP-007 Rev D, 03-12-2026 (Rev C: 1,2 s mellem forespoergsler; Rev D: + status IR 6-20)
+# ASK-VP-007 Rev E, 04-12-2026 (Rev C: 1,2 s mellem forespoergsler; Rev D: + status IR 6-20;
+# Rev E: + parametre ST01-ST19 og SF04 som skrivebeskyttede sensorer, se ASK-VP-009)
 # Home Assistant Modbus: Siemens PolyCool RWR470.10 (Copmax/HPW AW-10-15-20)
 #
 # Bus: Modbus RTU, 9600 8N1, slave 1, via Waveshare USB-RS485 adapter.
 # VIGTIGT: Kun EN master paa bussen. Fjern HSHMI-01 remoten, mens HA
 # spoerger PLC'en. Kun LAESEFUNKTION (04). Der skrives ikke noget.
+#
+# Parametre (FC03, holding, kun LAESNING): register = 37 + ST-nummer (ST01 = 38 ... ST19 = 56),
+# SF04 = register 27. Skala 0,01 C, undtagen ST06 (0,1) og ST17 (sekunder). Laeses hvert 5. minut.
 #
 # Registre (FC04, input, signed int16, 0,01 C):
 #   0 RT  indloeb/retur vand      3 HT  varmtvandsfoeler
@@ -204,3 +208,238 @@ modbus:
         input_type: input
         data_type: uint16
         scan_interval: 40
+      # ST01 koelesaetpunkt (bruges ikke)
+      - name: "Varmepumpe parameter ST01"
+        unique_id: varmepumpe_param_st01
+        slave: 1
+        address: 38
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # ST02 varmesaetpunkt
+      - name: "Varmepumpe parameter ST02"
+        unique_id: varmepumpe_param_st02
+        slave: 1
+        address: 39
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # ST03 differens koeling (bruges ikke)
+      - name: "Varmepumpe parameter ST03"
+        unique_id: varmepumpe_param_st03
+        slave: 1
+        address: 40
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # ST04 differens varme
+      - name: "Varmepumpe parameter ST04"
+        unique_id: varmepumpe_param_st04
+        slave: 1
+        address: 41
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # ST05 vejrkompensering saetpunkt
+      - name: "Varmepumpe parameter ST05"
+        unique_id: varmepumpe_param_st05
+        slave: 1
+        address: 42
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # ST06 vejrkompensering faktor
+      - name: "Varmepumpe parameter ST06"
+        unique_id: varmepumpe_param_st06
+        slave: 1
+        address: 43
+        input_type: holding
+        data_type: int16
+        scale: 0.1
+        precision: 1
+        scan_interval: 300
+      # ST07 udetemp. el-patron
+      - name: "Varmepumpe parameter ST07"
+        unique_id: varmepumpe_param_st07
+        slave: 1
+        address: 44
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # ST08 differens ST07
+      - name: "Varmepumpe parameter ST08"
+        unique_id: varmepumpe_param_st08
+        slave: 1
+        address: 45
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # ST09 varmt vand saetpunkt (ikke i brug)
+      - name: "Varmepumpe parameter ST09"
+        unique_id: varmepumpe_param_st09
+        slave: 1
+        address: 46
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # ST10 differens ST09 (ikke i brug)
+      - name: "Varmepumpe parameter ST10"
+        unique_id: varmepumpe_param_st10
+        slave: 1
+        address: 47
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # ST11 min. koeletemp.
+      - name: "Varmepumpe parameter ST11"
+        unique_id: varmepumpe_param_st11
+        slave: 1
+        address: 48
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # ST12 maks. koeletemp.
+      - name: "Varmepumpe parameter ST12"
+        unique_id: varmepumpe_param_st12
+        slave: 1
+        address: 49
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # ST13 min. varmetemp.
+      - name: "Varmepumpe parameter ST13"
+        unique_id: varmepumpe_param_st13
+        slave: 1
+        address: 50
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # ST14 maks. varmetemp.
+      - name: "Varmepumpe parameter ST14"
+        unique_id: varmepumpe_param_st14
+        slave: 1
+        address: 51
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # ST15 min. varmt vand
+      - name: "Varmepumpe parameter ST15"
+        unique_id: varmepumpe_param_st15
+        slave: 1
+        address: 52
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # ST16 maks. varmt vand
+      - name: "Varmepumpe parameter ST16"
+        unique_id: varmepumpe_param_st16
+        slave: 1
+        address: 53
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # ST17 tid mellem justeringer
+      - name: "Varmepumpe parameter ST17"
+        unique_id: varmepumpe_param_st17
+        slave: 1
+        address: 54
+        input_type: holding
+        data_type: int16
+        scale: 1
+        precision: 0
+        unit_of_measurement: "s"
+        scan_interval: 300
+      # ST18 overgang driftsform
+      - name: "Varmepumpe parameter ST18"
+        unique_id: varmepumpe_param_st18
+        slave: 1
+        address: 55
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # ST19 ingen funktion
+      - name: "Varmepumpe parameter ST19"
+        unique_id: varmepumpe_param_st19
+        slave: 1
+        address: 56
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        scan_interval: 300
+      # SF04 vejrkompensering (0 = slukket, 1 = taendt)
+      - name: "Varmepumpe parameter SF04"
+        unique_id: varmepumpe_param_sf04
+        slave: 1
+        address: 27
+        input_type: holding
+        data_type: uint16
+        scale: 1
+        precision: 0
+        scan_interval: 300
