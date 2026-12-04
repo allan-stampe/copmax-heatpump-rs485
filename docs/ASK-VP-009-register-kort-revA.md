@@ -36,7 +36,7 @@ Registeradresse = 37 + ST-nummer. Alle værdier stemmer med dumpen undtagen ST01
 | ST18 | 55 | 2200 | 22,0 | Overgang mellem driftsformer |
 | ST19 | 56 | 200 | 2,0 | Ingen funktion ifølge manualen |
 
-Note: ST01 viste 12,1 på remoten, men register 38 indeholder 1200 (12,0). Aflæsningen skal gentages.
+Note: ST01 viste 12,1 på remoten, men register 38 indeholder 1200 (12,0). HA læser 12,00 (04-12-2026). Aflæsningen på remoten skal gentages.
 
 Display "VR 3002" svarer til register 12 (værdi 3002).
 
@@ -109,3 +109,4 @@ Specialfunktioner, register = 23 + SF-nummer (SF01-SF09):
 | Rev. | Dato | Ændring |
 |---|---|---|
 | A | 04-12-2026 | Første version. ST01-ST19, DF, AR og SF01-SF09 koblet til registre. ST04 aflæst som 1,0 på remoten |
+| A1 | 04-12-2026 | ST01-ST19 og SF04 læses nu af HA (ASK-VP-007 Rev E), alle værdier som i tabellerne. Kun læsning |
