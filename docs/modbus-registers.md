@@ -44,14 +44,15 @@ Observed through one compressor stop (cycle with ET falling from 73 to 34 C, mai
 | FC04 6-10, 12, 13, 15-20 | constant | constant | constant | No change during the stop |
 
 The stop lasted 14.5 minutes. Previous stops (from mains power): 16:10, 17:28, 18:47, about 19:40 and 20:46, so 60-80 minutes apart.
-**Explanation from the manual (Systems Overview, heating mode):** the compressor and pump P1 start when RT < ST02 - ST04 and stop when RT > ST02 + ST04. The stops above are therefore thermostat stops, not defrost cycles: the compressor stopped at RT about 46.0 C and restarted at RT about 44.0 C, which fits ST02 = 45 C and ST04 = 1 C (FC03 registers 19 and 20 both hold 4500). Manual defaults: ST02 = 40, ST04 = 1, ST05 = 20, ST06 = 6.
+**Explanation from the manual (Systems Overview, heating mode):** the compressor and pump P1 start when RT < ST02 - ST04 and stop when RT > ST02 + ST04. The stops above are therefore thermostat stops, not defrost cycles: the compressor stopped at RT about 46.0 C and restarted at RT about 44.0 C, which fits ST02 = 45 C and ST04 = 1 C. **Confirmed on the remote on 04-12-2026:** ST02 = 45.0 and ST04 = 1.0 (see ASK-VP-009). The Danish manual lists ST04 = 3 as the default and the English manual 1; this pump is set to 1.0. FC03 register = 37 + ST number (ST02 = register 39, ST04 = register 41).
 
 Outdoor temperature (OT) rises during a stop (6 to 12 C), so OT minus CT is not a clean frost indicator. This is one observation, not confirmed.
 
 ## Next
 
-- Find the registers for parameters (ST02 and so on) by browsing the parameter menu on the remote while sniffing.
-- Find compressor status and alarm registers.
+- Parameter registers are mapped in ASK-VP-009 (ST01-ST19 confirmed against the remote; DF, AR and SF01-SF09 by manual defaults).
+- Read the service-level parameters (ST11-ST17, SF10-SF14, CM, EV) on the remote to confirm the rest of the map.
+- Find compressor status and alarm registers (IR 14 still unknown).
 
 ## Changes
 
@@ -62,3 +63,4 @@ Outdoor temperature (OT) rises during a stop (6 to 12 C), so OT minus CT is not 
 | C | 03-12-2026 | Registers 0-5 live in Home Assistant via `ha/modbus_varmepumpe.yaml` (package `varmepumpe_modbus.yaml`). Remote disconnected, HA is the only master |
 | D | 03-12-2026 | Test of reading the unknown registers (HR 0-4, 81 and IR 11-14, 18) through HA Modbus (`ha/modbus_varmepumpe_diag.yaml`). Rolled back: every value was shifted one sensor (late PLC replies, 3.2 s per request) and disturbed the temperature sensors. Production file stays Rev A |
 | E | 03-12-2026 | Full dump in ASK-VP-008. PLC needs about 1 s between requests (cause of shifted values in HA). Production file `ha/modbus_varmepumpe.yaml` Rev C uses `message_wait_milliseconds: 1200` |
+| F | 04-12-2026 | Parameter registers mapped (ASK-VP-009): ST01-ST19 = registers 38-56, confirmed against the remote. ST04 = 1.0 confirmed, so the compressor stops at ST02 + 1 and starts at ST02 - 1 |

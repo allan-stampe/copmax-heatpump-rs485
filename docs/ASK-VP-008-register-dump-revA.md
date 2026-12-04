@@ -64,3 +64,4 @@ Test af tolkning: FC03 16-20 og andre ser ud som temperaturer i 0,01 C (3200 = 3
 | Rev. | Dato | Aendring |
 |---|---|---|
 | A | 03-12-2026 | Foerste dump |
+| B | 04-12-2026 | Parameterregistre fortolket, se ASK-VP-009 (ST01-ST19 = register 38-56) |
