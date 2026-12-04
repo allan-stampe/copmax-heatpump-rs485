@@ -16,7 +16,7 @@ Scaling: value / 100 = degrees C, **signed 16-bit** (65514 = -0.22 C). The remot
 | 0 | RT | Inlet / return water | 46.3 vs 4637 (46.37), OK |
 | 1 | ST | Outlet / flow water | 46.4 vs 4643-4654, OK |
 | 2 | OT | Outdoor | 8.3 vs 835 (8.35), OK |
-| 3 | HT | Probe labelled "Hotwater tank". No hot water circuit here: the probe is mounted on a pipe under the insulation (which pipe is not known), reads close to RT | 46.3 vs 4637-4641, OK |
+| 3 | HT | Probe labelled "Hotwater tank". No hot water circuit here: the probe is clamped on the flow pipe under the insulation (it could not reach a tank), reads a few K below ST | 46.3 vs 4637-4641, OK |
 | 4 | CT | Condenser / coil | 1.3 vs 126 (1.26), OK |
 | 5 | ET | Exhaust gas / evaporator | 69.5 vs 6953 (69.53) at 17:56:59, OK. Earlier 4940 (49.40) at 17:33 was a real value, ET changes fast |
 
